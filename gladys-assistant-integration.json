@@ -8,8 +8,8 @@
     "de": "Urmet-CallMe-Sprechanlagen: Klingeln und Öffnen von Tür oder Tor.",
     "es": "Interfonos Urmet CallMe: timbres y apertura de la puerta o del portón."
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/prohand/gladys-urmet:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/prohand/gladys-urmet:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-urmet/main/cover.png",
   "categories": ["security"],
@@ -45,7 +45,12 @@
     {
       "key": "email",
       "type": "string",
-      "label": { "en": "E-mail", "fr": "E-mail", "de": "E-Mail", "es": "Correo electrónico" },
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
+      },
       "description": {
         "en": "E-mail of your Urmet CallMe account.",
         "fr": "E-mail de votre compte Urmet CallMe.",
@@ -63,7 +68,12 @@
     {
       "key": "password",
       "type": "secret",
-      "label": { "en": "Password", "fr": "Mot de passe", "de": "Passwort", "es": "Contraseña" },
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
       "description": {
         "en": "Password of your Urmet CallMe account.",
         "fr": "Mot de passe de votre compte Urmet CallMe.",
@@ -143,7 +153,12 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Intercom", "fr": "Interphone", "de": "Sprechanlage", "es": "Interfono" }
+          "label": {
+            "en": "Intercom",
+            "fr": "Interphone",
+            "de": "Sprechanlage",
+            "es": "Interfono"
+          }
         }
       ],
       "variables": [
@@ -160,7 +175,12 @@
         {
           "key": "caller",
           "type": "string",
-          "label": { "en": "Caller", "fr": "Appelant", "de": "Anrufer", "es": "Llamante" }
+          "label": {
+            "en": "Caller",
+            "fr": "Appelant",
+            "de": "Anrufer",
+            "es": "Llamante"
+          }
         },
         {
           "key": "panel",
@@ -193,12 +213,22 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Intercom", "fr": "Interphone", "de": "Sprechanlage", "es": "Interfono" }
+          "label": {
+            "en": "Intercom",
+            "fr": "Interphone",
+            "de": "Sprechanlage",
+            "es": "Interfono"
+          }
         },
         {
           "key": "state",
           "type": "multi_select",
-          "label": { "en": "Change", "fr": "Changement", "de": "Änderung", "es": "Cambio" },
+          "label": {
+            "en": "Change",
+            "fr": "Changement",
+            "de": "Änderung",
+            "es": "Cambio"
+          },
           "options": [
             {
               "value": "lost",
@@ -277,23 +307,43 @@
         {
           "key": "door_type",
           "type": "select",
-          "label": { "en": "Open", "fr": "Ouvrir", "de": "Öffnen", "es": "Abrir" },
+          "label": {
+            "en": "Open",
+            "fr": "Ouvrir",
+            "de": "Öffnen",
+            "es": "Abrir"
+          },
           "default": "door",
           "options": [
             {
               "value": "door",
-              "label": { "en": "Door", "fr": "Porte", "de": "Tür", "es": "Puerta" }
+              "label": {
+                "en": "Door",
+                "fr": "Porte",
+                "de": "Tür",
+                "es": "Puerta"
+              }
             },
             {
               "value": "gate",
-              "label": { "en": "Gate", "fr": "Portail", "de": "Tor", "es": "Portón" }
+              "label": {
+                "en": "Gate",
+                "fr": "Portail",
+                "de": "Tor",
+                "es": "Portón"
+              }
             }
           ]
         },
         {
           "key": "entrance",
           "type": "string",
-          "label": { "en": "Entrance", "fr": "Entrée", "de": "Eingang", "es": "Entrada" },
+          "label": {
+            "en": "Entrance",
+            "fr": "Entrée",
+            "de": "Eingang",
+            "es": "Entrada"
+          },
           "description": {
             "en": "Name or number of the entrance; empty for the first one.",
             "fr": "Nom ou numéro de l'entrée ; vide pour la première.",
@@ -312,7 +362,12 @@
         {
           "key": "opened",
           "type": "boolean",
-          "label": { "en": "Opened", "fr": "Ouvert", "de": "Geöffnet", "es": "Abierto" }
+          "label": {
+            "en": "Opened",
+            "fr": "Ouvert",
+            "de": "Geöffnet",
+            "es": "Abierto"
+          }
         },
         {
           "key": "entrance",
@@ -345,7 +400,12 @@
         {
           "key": "connected",
           "type": "boolean",
-          "label": { "en": "Connected", "fr": "Connecté", "de": "Verbunden", "es": "Conectado" }
+          "label": {
+            "en": "Connected",
+            "fr": "Connecté",
+            "de": "Verbunden",
+            "es": "Conectado"
+          }
         },
         {
           "key": "intercoms",
