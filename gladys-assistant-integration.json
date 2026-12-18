@@ -3,177 +3,403 @@
   "type": "device",
   "name": "Urmet",
   "description": {
-    "en": "Interphones Urmet",
-    "fr": "Intégration Urmet pour Gladys Assistant.",
-    "de": "Urmet-Integration für Gladys Assistant.",
-    "es": "Integración de Urmet para Gladys Assistant."
+    "en": "Urmet CallMe intercoms: doorbell rings and door or gate opening.",
+    "fr": "Interphones Urmet CallMe : sonneries et ouverture de la porte ou du portail.",
+    "de": "Urmet-CallMe-Sprechanlagen: Klingeln und Öffnen von Tür oder Tor.",
+    "es": "Interfonos Urmet CallMe: timbres y apertura de la puerta o del portón."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/prohand/gladys-urmet:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/prohand/gladys-urmet/main/cover.png",
   "categories": ["security"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Your Urmet CallMe account",
+        "fr": "Votre compte Urmet CallMe",
+        "de": "Ihr Urmet-CallMe-Konto",
+        "es": "Su cuenta Urmet CallMe"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "The integration signs in to the Urmet cloud with the account of the CallMe app. Install the app and connect it to your intercom first. To receive the doorbell rings, set your indoor monitor to call forwarding (remote).",
+        "fr": "L'intégration se connecte au cloud Urmet avec le compte de l'application CallMe. Installez d'abord l'application et reliez-la à votre interphone. Pour recevoir les sonneries, activez le renvoi d'appel (distant) sur votre poste intérieur.",
+        "de": "Die Integration meldet sich mit dem Konto der CallMe-App bei der Urmet-Cloud an. Installieren Sie zuerst die App und verbinden Sie sie mit Ihrer Sprechanlage. Um das Klingeln zu empfangen, aktivieren Sie die Rufumleitung (remote) an Ihrer Innenstation.",
+        "es": "La integración se conecta a la nube de Urmet con la cuenta de la aplicación CallMe. Instale primero la aplicación y vincúlela a su interfono. Para recibir los timbres, active el desvío de llamadas (remoto) en su monitor interior."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.urmet.com",
+          "label": {
+            "en": "Urmet website",
+            "fr": "Site d'Urmet",
+            "de": "Urmet-Website",
+            "es": "Sitio web de Urmet"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
+      "key": "email",
+      "type": "string",
+      "label": { "en": "E-mail", "fr": "E-mail", "de": "E-Mail", "es": "Correo electrónico" },
       "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+        "en": "E-mail of your Urmet CallMe account.",
+        "fr": "E-mail de votre compte Urmet CallMe.",
+        "de": "E-Mail-Adresse Ihres Urmet-CallMe-Kontos.",
+        "es": "Correo electrónico de su cuenta Urmet CallMe."
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "placeholder": {
+        "en": "e.g. me@example.com",
+        "fr": "ex. moi@exemple.fr",
+        "de": "z. B. ich@beispiel.de",
+        "es": "p. ej. yo@ejemplo.es"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "key": "password",
+      "type": "secret",
+      "label": { "en": "Password", "fr": "Mot de passe", "de": "Passwort", "es": "Contraseña" },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Password of your Urmet CallMe account.",
+        "fr": "Mot de passe de votre compte Urmet CallMe.",
+        "de": "Passwort Ihres Urmet-CallMe-Kontos.",
+        "es": "Contraseña de su cuenta Urmet CallMe."
+      },
+      "required": true
+    },
+    {
+      "key": "doorbell",
+      "type": "boolean",
+      "label": {
+        "en": "Listen to the doorbell",
+        "fr": "Écouter la sonnette",
+        "de": "Klingel empfangen",
+        "es": "Escuchar el timbre"
+      },
+      "description": {
+        "en": "Report the rings of the entrance panels. Gladys never answers the call: your phones keep ringing.",
+        "fr": "Signale les sonneries des platines de rue. Gladys ne décroche jamais : vos téléphones sonnent toujours.",
+        "de": "Meldet das Klingeln der Außenstationen. Gladys nimmt den Anruf nie an: Ihre Telefone klingeln weiter.",
+        "es": "Informa de los timbres de las placas de calle. Gladys nunca contesta: sus teléfonos siguen sonando."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": true
+    },
+    {
+      "key": "refresh_interval",
+      "type": "number",
+      "label": {
+        "en": "Refresh interval (min)",
+        "fr": "Intervalle de rafraîchissement (min)",
+        "de": "Aktualisierungsintervall (min)",
+        "es": "Intervalo de actualización (min)"
+      },
+      "description": {
+        "en": "How often the Urmet cloud is read (intercom names, main power failures), in minutes.",
+        "fr": "Fréquence de lecture du cloud Urmet (noms des interphones, coupures secteur), en minutes.",
+        "de": "Wie oft die Urmet-Cloud gelesen wird (Namen der Sprechanlagen, Stromausfälle), in Minuten.",
+        "es": "Frecuencia de lectura de la nube de Urmet (nombres de los interfonos, cortes de corriente), en minutos."
+      },
+      "required": false,
+      "default": 10,
+      "min": 2,
+      "max": 120
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 90
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "doorbell_ring",
+      "label": {
+        "en": "Intercom doorbell ring",
+        "fr": "Sonnerie de l'interphone",
+        "de": "Klingeln an der Sprechanlage",
+        "es": "Timbre del interfono"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Someone rang at an entrance panel of an Urmet intercom.",
+        "fr": "Quelqu'un a sonné à une platine de rue d'un interphone Urmet.",
+        "de": "Jemand hat an einer Außenstation einer Urmet-Sprechanlage geklingelt.",
+        "es": "Alguien ha llamado a una placa de calle de un interfono Urmet."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": { "en": "Intercom", "fr": "Interphone", "de": "Sprechanlage", "es": "Interfono" }
+        }
+      ],
+      "variables": [
+        {
+          "key": "intercom",
+          "type": "string",
+          "label": {
+            "en": "Intercom name",
+            "fr": "Nom de l'interphone",
+            "de": "Name der Sprechanlage",
+            "es": "Nombre del interfono"
+          }
         },
         {
-          "key": "target",
+          "key": "caller",
+          "type": "string",
+          "label": { "en": "Caller", "fr": "Appelant", "de": "Anrufer", "es": "Llamante" }
+        },
+        {
+          "key": "panel",
+          "type": "string",
+          "label": {
+            "en": "Entrance panel",
+            "fr": "Platine de rue",
+            "de": "Außenstation",
+            "es": "Placa de calle"
+          }
+        }
+      ]
+    },
+    {
+      "key": "power_supply_changed",
+      "label": {
+        "en": "Intercom main power changed",
+        "fr": "Changement de l'alimentation de l'interphone",
+        "de": "Stromversorgung der Sprechanlage geändert",
+        "es": "Cambio de la alimentación del interfono"
+      },
+      "description": {
+        "en": "Urmet reports a main power failure of an intercom, or its end.",
+        "fr": "Urmet signale une coupure secteur d'un interphone, ou son rétablissement.",
+        "de": "Urmet meldet einen Stromausfall einer Sprechanlage oder dessen Ende.",
+        "es": "Urmet informa de un corte de corriente de un interfono, o de su fin."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": { "en": "Intercom", "fr": "Interphone", "de": "Sprechanlage", "es": "Interfono" }
+        },
+        {
+          "key": "state",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": { "en": "Change", "fr": "Changement", "de": "Änderung", "es": "Cambio" },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "lost",
+              "label": {
+                "en": "Power lost",
+                "fr": "Coupure",
+                "de": "Stromausfall",
+                "es": "Corte"
+              }
+            },
+            {
+              "value": "restored",
+              "label": {
+                "en": "Power restored",
+                "fr": "Rétablissement",
+                "de": "Strom wieder da",
+                "es": "Restablecimiento"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "intercom",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Intercom name",
+            "fr": "Nom de l'interphone",
+            "de": "Name der Sprechanlage",
+            "es": "Nombre del interfono"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "Change (lost or restored)",
+            "fr": "Changement (lost ou restored)",
+            "de": "Änderung (lost oder restored)",
+            "es": "Cambio (lost o restored)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "open_entrance",
+      "label": {
+        "en": "Open an intercom door",
+        "fr": "Ouvrir une porte de l'interphone",
+        "de": "Tür der Sprechanlage öffnen",
+        "es": "Abrir una puerta del interfono"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Release the door or the gate of an entrance of an Urmet intercom.",
+        "fr": "Ouvre la porte ou le portail d'une entrée d'un interphone Urmet.",
+        "de": "Öffnet die Tür oder das Tor eines Eingangs einer Urmet-Sprechanlage.",
+        "es": "Abre la puerta o el portón de una entrada de un interfono Urmet."
+      },
+      "timeout_seconds": 60,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Intercom",
+            "fr": "Interphone",
+            "de": "Sprechanlage",
+            "es": "Interfono"
+          },
           "required": true
+        },
+        {
+          "key": "door_type",
+          "type": "select",
+          "label": { "en": "Open", "fr": "Ouvrir", "de": "Öffnen", "es": "Abrir" },
+          "default": "door",
+          "options": [
+            {
+              "value": "door",
+              "label": { "en": "Door", "fr": "Porte", "de": "Tür", "es": "Puerta" }
+            },
+            {
+              "value": "gate",
+              "label": { "en": "Gate", "fr": "Portail", "de": "Tor", "es": "Portón" }
+            }
+          ]
+        },
+        {
+          "key": "entrance",
+          "type": "string",
+          "label": { "en": "Entrance", "fr": "Entrée", "de": "Eingang", "es": "Entrada" },
+          "description": {
+            "en": "Name or number of the entrance; empty for the first one.",
+            "fr": "Nom ou numéro de l'entrée ; vide pour la première.",
+            "de": "Name oder Nummer des Eingangs; leer für den ersten.",
+            "es": "Nombre o número de la entrada; vacío para la primera."
+          },
+          "placeholder": {
+            "en": "e.g. Main entrance",
+            "fr": "ex. Entrée principale",
+            "de": "z. B. Haupteingang",
+            "es": "p. ej. Entrada principal"
+          }
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "opened",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": { "en": "Opened", "fr": "Ouvert", "de": "Geöffnet", "es": "Abierto" }
+        },
+        {
+          "key": "entrance",
+          "type": "string",
+          "label": {
+            "en": "Entrance name",
+            "fr": "Nom de l'entrée",
+            "de": "Name des Eingangs",
+            "es": "Nombre de la entrada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_intercoms",
+      "label": {
+        "en": "Refresh the Urmet intercoms",
+        "fr": "Rafraîchir les interphones Urmet",
+        "de": "Urmet-Sprechanlagen aktualisieren",
+        "es": "Actualizar los interfonos Urmet"
+      },
+      "description": {
+        "en": "Read the Urmet cloud now: intercoms and main power state.",
+        "fr": "Lit le cloud Urmet maintenant : interphones et état de l'alimentation.",
+        "de": "Liest jetzt die Urmet-Cloud: Sprechanlagen und Zustand der Stromversorgung.",
+        "es": "Lee ahora la nube de Urmet: interfonos y estado de la alimentación."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "connected",
+          "type": "boolean",
+          "label": { "en": "Connected", "fr": "Connecté", "de": "Verbunden", "es": "Conectado" }
+        },
+        {
+          "key": "intercoms",
+          "type": "number",
+          "label": {
+            "en": "Number of intercoms",
+            "fr": "Nombre d'interphones",
+            "de": "Anzahl der Sprechanlagen",
+            "es": "Número de interfonos"
+          }
+        },
+        {
+          "key": "power_failures",
+          "type": "number",
+          "label": {
+            "en": "Main power failures",
+            "fr": "Coupures secteur",
+            "de": "Stromausfälle",
+            "es": "Cortes de corriente"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "intercoms",
+      "label": {
+        "en": "Urmet intercoms",
+        "fr": "Interphones Urmet",
+        "de": "Urmet-Sprechanlagen",
+        "es": "Interfonos Urmet"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "State of the intercoms, last doorbell rings and door opening buttons.",
+        "fr": "État des interphones, dernières sonneries et boutons d'ouverture des portes.",
+        "de": "Zustand der Sprechanlagen, letztes Klingeln und Türöffner-Tasten.",
+        "es": "Estado de los interfonos, últimos timbres y botones de apertura."
+      },
+      "icon": "bell",
+      "action_timeout_seconds": 60,
+      "settings": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Intercom (all if empty)",
+            "fr": "Interphone (tous si vide)",
+            "de": "Sprechanlage (alle, wenn leer)",
+            "es": "Interfono (todos si está vacío)"
+          }
+        }
+      ]
     }
   ]
 }
