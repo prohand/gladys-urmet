@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="534" viewBox="0 0 800 534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2f5b"/>
+      <stop offset="1" stop-color="#0a5aa8"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9eef5"/>
+      <stop offset="1" stop-color="#c7d3e3"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="690" cy="80" r="190" fill="#ffffff" opacity="0.05"/>
+  <circle cx="80" cy="500" r="150" fill="#ffffff" opacity="0.04"/>
+
+  <!-- Entrance panel: camera, speaker grille, call buttons -->
+  <g transform="translate(80 92)">
+    <rect x="0" y="0" width="190" height="350" rx="26" fill="url(#panel)"/>
+    <rect x="0" y="0" width="190" height="350" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.6" stroke-width="3"/>
+    <circle cx="95" cy="58" r="26" fill="#0b2f5b"/>
+    <circle cx="95" cy="58" r="12" fill="#3a8be0"/>
+    <circle cx="99" cy="54" r="4" fill="#ffffff" opacity="0.8"/>
+    <g fill="#0b2f5b">
+      <circle cx="65" cy="118" r="5"/>
+      <circle cx="85" cy="118" r="5"/>
+      <circle cx="105" cy="118" r="5"/>
+      <circle cx="125" cy="118" r="5"/>
+      <circle cx="65" cy="138" r="5"/>
+      <circle cx="85" cy="138" r="5"/>
+      <circle cx="105" cy="138" r="5"/>
+      <circle cx="125" cy="138" r="5"/>
+      <circle cx="65" cy="158" r="5"/>
+      <circle cx="85" cy="158" r="5"/>
+      <circle cx="105" cy="158" r="5"/>
+      <circle cx="125" cy="158" r="5"/>
+    </g>
+    <rect x="35" y="198" width="120" height="38" rx="10" fill="#ffffff"/>
+    <circle cx="58" cy="217" r="9" fill="#0a5aa8"/>
+    <rect x="76" y="212" width="62" height="10" rx="5" fill="#9fb3cc"/>
+    <rect x="35" y="250" width="120" height="38" rx="10" fill="#ffffff"/>
+    <circle cx="58" cy="269" r="9" fill="#0a5aa8"/>
+    <rect x="76" y="264" width="62" height="10" rx="5" fill="#9fb3cc"/>
+    <rect x="70" y="310" width="50" height="8" rx="4" fill="#9fb3cc"/>
+  </g>
+
+  <!-- Ring waves -->
+  <g fill="none" stroke="#7fc1ff" stroke-linecap="round" stroke-width="8">
+    <path d="M 300 190 a 60 60 0 0 1 0 84" opacity="0.95"/>
+    <path d="M 324 168 a 92 92 0 0 1 0 128" opacity="0.6"/>
+    <path d="M 348 146 a 124 124 0 0 1 0 172" opacity="0.3"/>
+  </g>
+
+  <!-- Name and tagline -->
+  <text x="410" y="262" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="96" font-weight="bold" fill="#ffffff" letter-spacing="2">Urmet</text>
+  <text x="414" y="318" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="28" fill="#cfe3ff">Intercoms for Gladys</text>
+
+  <!-- Unlocked padlock: door opening -->
+  <g transform="translate(416 360)">
+    <rect x="0" y="34" width="64" height="52" rx="10" fill="#ffffff"/>
+    <path d="M 14 34 V 20 a 18 18 0 0 1 36 0" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" transform="rotate(-18 50 34)"/>
+    <circle cx="32" cy="56" r="7" fill="#0a5aa8"/>
+    <rect x="29" y="58" width="6" height="16" rx="3" fill="#0a5aa8"/>
+  </g>
+  <!-- Bell: doorbell ring -->
+  <g transform="translate(520 362)" fill="#ffffff">
+    <path d="M 34 6 C 16 6 10 22 10 40 L 10 60 L 2 72 L 66 72 L 58 60 L 58 40 C 58 22 52 6 34 6 Z"/>
+    <circle cx="34" cy="80" r="9"/>
+  </g>
+</svg>
